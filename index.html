@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>未來天氣預報</title>
+<title>未來天氣預報｜Android App 下載</title>
 
 <style>
 body{
@@ -22,7 +22,52 @@ body{
 
 h1{
     text-align:center;
-    margin-bottom:10px;
+    margin-bottom:12px;
+}
+
+.download-banner{
+    background:rgba(255,255,255,0.22);
+    border:1px solid rgba(255,255,255,0.45);
+    border-radius:15px;
+    padding:18px 22px;
+    margin-bottom:25px;
+    backdrop-filter:blur(8px);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.download-info h2{
+    margin:0 0 6px 0;
+    font-size:20px;
+}
+
+.download-info p{
+    margin:0;
+    font-size:14px;
+    line-height:1.5;
+    opacity:0.95;
+}
+
+.download-btn{
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:10px;
+    background:#ff9800;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:16px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    transition:transform 0.15s ease, background 0.15s ease;
+    white-space:nowrap;
+}
+
+.download-btn:hover{
+    background:#fb8c00;
+    transform:translateY(-1px);
 }
 
 .search-box{
@@ -35,6 +80,7 @@ input{
     width:240px;
     border:none;
     border-radius:8px;
+    font-size:15px;
 }
 
 button{
@@ -43,7 +89,13 @@ button{
     border-radius:8px;
     background:#ff9800;
     color:white;
+    font-size:15px;
+    font-weight:bold;
     cursor:pointer;
+}
+
+button:hover{
+    background:#fb8c00;
 }
 
 .today{
@@ -77,6 +129,15 @@ button{
 .weather-icon{
     font-size:40px;
 }
+
+.install-note{
+    margin-top:24px;
+    padding:14px 18px;
+    background:rgba(0,0,0,0.14);
+    border-radius:12px;
+    font-size:13px;
+    line-height:1.6;
+}
 </style>
 </head>
 
@@ -85,6 +146,14 @@ button{
 <div class="container">
 
 <h1>🌤 未來天氣預測</h1>
+
+<div class="download-banner">
+    <div class="download-info">
+        <h2>📱 下載 Android 天氣預報 App</h2>
+        <p>檔案名稱：<strong>app-debug.apk</strong>（直接安裝檔，免經商店即可測試體驗）</p>
+    </div>
+    <a class="download-btn" href="app-debug.apk" download="app-debug.apk">立即下載 APK</a>
+</div>
 
 <div class="search-box">
     <input type="text" id="city" placeholder="輸入城市">
@@ -144,11 +213,15 @@ button{
 
 </div>
 
+<div class="install-note">
+    <strong>安裝說明：</strong>下載 <code>app-debug.apk</code> 後，於 Android 手機點選檔案進行安裝；若系統提示「未知的來源 / 允許安裝此來源的應用程式」，請在設定中開啟權限後再安裝。
+</div>
+
 </div>
 
 <script>
 function loadWeather() {
-    const city = document.getElementById('city').value;
+    const city = document.getElementById('city').value.trim();
 
     if(city===""){
         alert("請輸入城市");
